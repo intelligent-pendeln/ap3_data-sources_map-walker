@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map Walker</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Map Tile -->
+        <div class="tile map-container">
+            <div id="map"></div>
+            <canvas id="vehicleCanvas"></canvas>
+        </div>
+
+        <!-- Control Panel Tile -->
+        <div class="tile control-panel">
+            <div class="panel-header">
+                <h1>Map Walker</h1>
+            </div>
+            
+            <div class="panel-content">
+                <!-- Info Tile -->
+                <div class="info-tile">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Latitude</span>
+                            <span class="info-value" id="lat_out">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Longitude</span>
+                            <span class="info-value" id="lon_out">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Speed</span>
+                            <span class="info-value" id="speed_out">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Rotation</span>
+                            <span class="info-value" id="rotation_out">-</span>
+                        </div>
+                        <div class="info-item" style="grid-column: 1 / -1;">
+                            <span class="info-label">Time</span>
+                            <span class="info-value" id="time_out">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Section -->
+                <div class="section">
+                    <div class="controls-info">
+                        <p><strong>W, A, S, D:</strong> Control the vehicle movement</p>
+                        <p><strong>C:</strong> Create a longer stay (point cluster)</p>
+                    </div>
+                </div>
+
+                 <!-- Logging Section -->
+                <div class="section">
+                    <h3>Recording</h3>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="startButton" onclick="startRecording()">Start</button>
+                        <button class="btn btn-danger" id="stopButton" onclick="stopRecording()">Stop</button>
+                        <button class="btn btn-info" id="reset" onclick="clearData()">Reset</button>
+                    </div>
+                    
+                    <div class="button-group" style="margin-top: 10px;">
+                        <button class="btn btn-primary" id="download GeoJSON" onclick="downloadGeojson()">Download GeoJSON</button>
+                        <button class="btn btn-primary" id="download CSV" onclick="downloadCsv()">Download CSV</button>
+                    </div>
+                    
+                    <div class="trajectory-counter">
+                        <strong>Recorded Trajectories: </strong>
+                        <span id="trajectoryCounter">0</span>
+                    </div>
+                </div>
+
+                                <!-- Description -->
+                <div class="description">
+                    Generate GPS trajectories by driving around on the map using the WASD keys on your keyboard. 
+                    The data can be visualized in <a href="https://www.kepler.gl">kepler.gl</a> or any other tool that supports GeoJSON or CSV files.
+                    <br><br>
+                    This little tool was developed for the <a href="https://www.intelligent-pendeln.de/app">IIP project</a>, but can be used for other purposes.
+                </div>
+
+                <!-- Settings Section -->
+                <div class="section">
+                    <h3>Settings</h3>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label for="interval">Logging Interval (seconds)</label>
+                            <input type="number" id="interval" value="5" step="1" max="10" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mode_input">Mode of Transport</label>
+                            <select name="mode_input" id="mode_input"></select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Custom Start Position</label>
+                            <div class="position-inputs">
+                                <input name="start_position" id="start_position_lat" placeholder="Latitude">
+                                <input name="start_position" id="start_position_lon" placeholder="Longitude">
+                            </div>
+                            <button class="btn btn-primary" id="setStartPosition" onclick="setStartPosition()" style="margin-top: 10px;">
+                                Set Start Position
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="text/javascript" src="walker.js"></script>
+    <script  type="text/javascript" src="main.js"></script>
+</body>
+</html>
